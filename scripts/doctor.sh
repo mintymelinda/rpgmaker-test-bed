@@ -17,8 +17,7 @@ check curl -fsS http://127.0.0.1:6080/vnc.html
 if [[ -f "$WINEPREFIX/system.reg" ]]; then
   echo "PASS: Wine prefix exists at $WINEPREFIX"
 else
-  echo "FAIL: Wine prefix is not initialized"
-  failed=1
+  echo "INFO: Wine prefix has not been initialized; launch an installer first"
 fi
 
 editor="$(find "$WINEPREFIX/drive_c" -type f -iname 'RPGVXAce.exe' -print -quit 2>/dev/null || true)"

@@ -7,13 +7,9 @@ export DISPLAY="${DISPLAY:-:0}"
 export WINEARCH="${WINEARCH:-win32}"
 export WINEPREFIX="${WINEPREFIX:-/config/wineprefix}"
 
-if [[ ! -f "$WINEPREFIX/system.reg" ]]; then
-  echo "[test-bed] Initializing persistent Wine prefix at $WINEPREFIX"
-  mkdir -p "$WINEPREFIX"
-  wineboot --init
-  wineserver --wait
-fi
-
+# Wine initializes its prefix on the first installer/game launch. Do not run
+# wineboot here: the desktop X server is started by supervisord after entrypoint.
 echo "[test-bed] Wine version: $(wine --version)"
+echo "[test-bed] Wine prefix: $WINEPREFIX"
 echo "[test-bed] Workspace: /workspace"
 exec "$@"

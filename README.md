@@ -10,7 +10,7 @@ This repository does not distribute RPG Maker, the RTP, or any other proprietary
 - Xvfb, Openbox, x11vnc, and noVNC browser desktop
 - Persistent Wine configuration and installed applications
 - Host-mounted project workspace, installer directory, and artifacts directory
-- Helpers to install VX Ace/RTP, launch the editor, launch a project's `Game.exe`, and run basic diagnostics
+- Helpers to install VX Ace/RTP, launch the editor or a project's `Game.exe`, and run basic diagnostics
 
 ## Quick start
 
@@ -39,7 +39,7 @@ Requirements: Docker Engine and the Docker Compose v2 plugin.
    docker compose exec vxace /opt/test-bed/scripts/install-rtp.sh /installers/your-rtp-installer.exe
    ```
 
-   Complete each install wizard in the browser desktop.
+   Complete each install wizard in the browser desktop. Wine creates the persistent prefix on the first installer launch.
 
 7. Launch the editor:
 
