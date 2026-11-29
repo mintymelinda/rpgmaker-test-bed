@@ -7,7 +7,12 @@ ENV DEBIAN_FRONTEND=noninteractive \
     HOME=/config
 
 RUN dpkg --add-architecture i386 \
-    && sed -i 's/ main$/ main universe multiverse/' /etc/apt/sources.list \
+    && if [ -f /etc/apt/sources.list.d/ubuntu.sources ]; then \
+         sed -i '/^Components:/ s/$/ universe multiverse/' /etc/apt/sources.list.d/ubuntu.sources; \
+       fi \
+    && if [ -f /etc/apt/sources.list ]; then \
+         sed -i -E '/^deb / s/ main( restricted)?$/& universe multiverse/' /etc/apt/sources.list; \
+       fi \
     && apt-get update \
     && apt-get install -y --no-install-recommends \
        ca-certificates curl cabextract \
