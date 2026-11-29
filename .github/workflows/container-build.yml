@@ -1,0 +1,32 @@
+name: Container build
+
+on:
+  pull_request:
+    paths:
+      - "Dockerfile"
+      - "compose.yaml"
+      - "docker/**"
+      - "scripts/**"
+      - ".dockerignore"
+      - ".github/workflows/container-build.yml"
+  push:
+    branches: [main]
+    paths:
+      - "Dockerfile"
+      - "compose.yaml"
+      - "docker/**"
+      - "scripts/**"
+      - ".dockerignore"
+      - ".github/workflows/container-build.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Build container image
+        run: docker build --tag rpgmaker-test-bed:ci .

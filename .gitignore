@@ -1,0 +1,6 @@
+/config/
+/workspace/
+/installers/
+/artifacts/
+*.log
+.DS_Store
