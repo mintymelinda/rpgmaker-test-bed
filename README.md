@@ -10,7 +10,8 @@ This repository does not distribute RPG Maker, the RTP, or any other proprietary
 - Xvfb, Openbox, x11vnc, and noVNC browser desktop
 - Persistent Wine configuration and installed applications
 - Host-mounted project workspace, installer directory, and artifacts directory
-- Helpers to install VX Ace/RTP, launch the editor or a project's `Game.exe`, and run basic diagnostics
+- First-start installer initialization for VX Ace and its RTP
+- Helpers to install VX Ace/RTP manually, launch the editor or a project's `Game.exe`, and run basic diagnostics
 
 ## Quick start
 
@@ -23,29 +24,36 @@ Requirements: Docker Engine and the Docker Compose v2 plugin.
    mkdir -p config workspace installers artifacts
    ```
 
-3. Build and start the desktop:
+3. Copy your legally obtained installer files into `installers/`, using these default names:
+
+   - `vxace-setup.exe` — RPG Maker VX Ace editor installer
+   - `vxace-rtp-setup.exe` — VX Ace RTP installer
+
+   You can use different filenames by setting `VXACE_INSTALLER` and `VXACE_RTP_INSTALLER` in the shell environment before starting Compose.
+
+4. Build and start the desktop:
 
    ```sh
    docker compose up -d --build
    docker compose logs -f
    ```
 
-4. Open [http://localhost:6080/vnc.html](http://localhost:6080/vnc.html).
-5. Copy your legally obtained VX Ace editor installer and RTP installer into `installers/`.
-6. Install them from the container:
+5. Open [http://localhost:6080/vnc.html](http://localhost:6080/vnc.html). The initializer starts the editor installer first and then the RTP installer. Complete interactive setup wizards in the browser desktop.
 
-   ```sh
-   docker compose exec vxace /opt/test-bed/scripts/install-editor.sh /installers/your-vxace-installer.exe
-   docker compose exec vxace /opt/test-bed/scripts/install-rtp.sh /installers/your-rtp-installer.exe
-   ```
+The initializer runs once per installer. It records a completion marker under `config/.installer-state/` when the installer process exits successfully. These markers prevent installers from launching again on container restarts; they do not independently verify that the software was installed correctly. To retry an installer, stop the container, remove its corresponding marker (`editor-complete` or `rtp-complete`), and start it again. A non-zero installer exit is not marked complete and is retried on the next container start.
 
-   Complete each install wizard in the browser desktop. Wine creates the persistent prefix on the first installer launch.
+If you prefer to install manually, use:
 
-7. Launch the editor:
+```sh
+docker compose exec vxace /opt/test-bed/scripts/install-editor.sh /installers/vxace-setup.exe
+docker compose exec vxace /opt/test-bed/scripts/install-rtp.sh /installers/vxace-rtp-setup.exe
+```
 
-   ```sh
-   docker compose exec -d vxace /opt/test-bed/scripts/launch-editor.sh
-   ```
+Launch the editor:
+
+```sh
+docker compose exec -d vxace /opt/test-bed/scripts/launch-editor.sh
+```
 
 Projects placed in host `workspace/` appear in `/workspace`. To launch a project's game directly:
 
@@ -57,7 +65,7 @@ docker compose exec vxace /opt/test-bed/scripts/launch-game.sh /workspace/MyProj
 
 | Host path | Container path | Purpose |
 | --- | --- | --- |
-| `config/` | `/config` | Persistent Wine prefix and application settings |
+| `config/` | `/config` | Persistent Wine prefix, installer completion markers, and application settings |
 | `workspace/` | `/workspace` | RPG Maker projects |
 | `installers/` | `/installers` | User-provided installers (read-only in container) |
 | `artifacts/` | `/artifacts` | Logs, screenshots, and generated test output |

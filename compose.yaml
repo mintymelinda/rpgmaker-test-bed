@@ -10,6 +10,8 @@ services:
       WINEARCH: win32
       WINEPREFIX: /config/wineprefix
       VXACE_EDITOR_EXE: ${VXACE_EDITOR_EXE:-}
+      VXACE_INSTALLER: ${VXACE_INSTALLER:-/installers/vxace-setup.exe}
+      VXACE_RTP_INSTALLER: ${VXACE_RTP_INSTALLER:-/installers/vxace-rtp-setup.exe}
     ports:
       - "127.0.0.1:6080:6080"
     volumes:
